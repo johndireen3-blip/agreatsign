@@ -168,7 +168,7 @@ KEY = """<details class="key"><summary>Key to the labels</summary>
 <p><span class="badge b-form">Image</span> A picture Scripture returns to and completes at the end.</p>
 <p><span class="badge b-form">Apocalypse</span> A vision unveiling history from heaven's side, in symbols.</p></div>
 </div>
-<p class="key-more"><a href="/the-bible#how-passages-are-labeled">More on the labels</a></p>
+<p class="key-more"><a href="/the-bible#how-passages-are-labeled" target="_blank" rel="noopener">More on the labels</a></p>
 </details>"""
 
 # ---- search-result lengths (Nov 21, 2026): Google cuts titles near 60 characters and descriptions near 160.
