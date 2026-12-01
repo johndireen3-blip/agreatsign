@@ -47,7 +47,7 @@ def add_review(body, meta):
     mark = reviewed_mark(meta)
     if not mark:
         return body
-    link = "" if meta.get("crumbs", [[None, None]])[-1][1] == "/how-this-site-is-made" else ' <a class="review-how" href="/how-this-site-is-made" target="_blank" rel="noopener">How this site is made</a>'
+    link = "" if meta.get("crumbs", [[None, None]])[-1][1] == "/how-this-site-is-made" else ' <a class="review-how" href="/how-this-site-is-made">How this site is made</a>'
     line = f'<p class="review-line">{mark}{link}</p>'
     if '<p class="crumbs">' in body:
         return re.sub(r'(<p class="crumbs">.*?</p>)', lambda m: m.group(1) + "\n" + line, body, count=1, flags=re.S)
