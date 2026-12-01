@@ -93,9 +93,9 @@ a.card:hover{border-color:var(--gold);transform:translateY(-2px)}
 .passage .ref a{text-decoration:none}
 .passage blockquote{margin:6px 0 12px;font-style:italic;color:#2c3446}
 .passage dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:1rem}
-.passage dt{font-family:var(--sans);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:4px}
-.passage dd{margin:0}
-@media (max-width:600px){.passage dl{grid-template-columns:1fr}.passage dt{padding-top:8px}}
+.passage dt{grid-column:1;font-family:var(--sans);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:4px}
+.passage dd{grid-column:2;margin:0}
+@media (max-width:600px){.passage dl{grid-template-columns:1fr}.passage dt{grid-column:1}.passage dd{grid-column:1}.passage dt{padding-top:8px}}
 
 /* notes */
 .note{background:var(--gold-soft);border:1px solid #ead9a8;border-radius:10px;padding:18px 20px;margin:24px 0}
