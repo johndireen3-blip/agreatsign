@@ -100,6 +100,11 @@ REF = re.compile(r"(?<![\w])(" + "|".join(re.escape(n) for n in _names) + r")\s(
 SKIP = {"a", "h1", "h2", "h3", "title", "script", "style", "head", "button"}
 
 def link_scripture(html):
+    # The breadcrumbs are navigation, not prose: a crumb reading "Revelation 12" is the page's name,
+    # not a citation, and must not become a link to the USCCB (found 4 Dec 2026).
+    parts = re.split(r'(<p class="crumbs">.*?</p>)', html, maxsplit=1, flags=re.S)
+    if len(parts) > 1:
+        return "".join(p if p.startswith('<p class="crumbs">') else link_scripture(p) for p in parts)
     out, depth = [], 0
     for part in re.split(r"(<[^>]+>)", html):
         if part.startswith("<"):
