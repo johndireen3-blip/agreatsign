@@ -42,6 +42,20 @@ def reviewed_mark(meta, cls="reviewed"):
     nice = datetime.date.fromisoformat(d).strftime("%B %-d, %Y")
     return f'<span class="{cls}" title="Read and approved by Fr. John on {nice}">{REVIEWED}</span>'
 
+def passage_status(body):
+    """Write the status line from the page itself, so the count can never drift (6 Dec 2026).
+
+    The number is the passage cards actually on the page. A page that still carries a
+    "Still to come" note is in progress; a page that does not simply reports its count,
+    which claims nothing about whether more will be added later. Found four stale counts
+    by hand on 6 Dec; this is so there is never a fifth."""
+    n = len(re.findall(r'<article class="passage', body))
+    if not n:
+        return body
+    word = "passage" if n == 1 else "passages"
+    text = f"In progress: {n} {word} so far" if "Still to come" in body else f"{n} {word}"
+    return re.sub(r'<span class="status">.*?</span>', f'<span class="status">{text}</span>', body, count=1, flags=re.S)
+
 def add_review(body, meta):
     """Show the review mark under the breadcrumb line."""
     mark = reviewed_mark(meta)
@@ -314,7 +328,7 @@ def main():
         text = f.read_text()
         m = re.match(r"<!--(\{.*?\})-->\n", text, re.S)
         meta, body = json.loads(m.group(1)), text[m.end():]
-        body = add_review(link_catechism(link_scripture(body.replace('<!--KEY-->', KEY))), meta)
+        body = add_review(passage_status(link_catechism(link_scripture(body.replace('<!--KEY-->', KEY)))), meta)
         html = page(f.stem, meta, body)
         (DIST / f"{f.stem}.html").write_text(html)
         (PREV / f"{f.stem}.html").write_text(to_preview(html))
